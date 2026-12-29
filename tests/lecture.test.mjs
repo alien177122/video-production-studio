@@ -50,9 +50,11 @@ test('metacognitive fixture contains verified effect sizes', () => {
   }
 });
 
-test('multilingual fixture contains verified accuracy figures', () => {
+test('multilingual fixture contains verified figures', () => {
   const t = readFileSync(resolve(FIXTURE_DIR, 'llm-multilingual-math.md'), 'utf8');
-  for (const v of ['86.9%', '87.5%', '352', '11']) {
+  for (const v of ['352', '11', '13.75%', '23.90%', '86.9%', '87.5%']) {
     assert.ok(t.includes(v), `missing ${v}`);
   }
+  // zero-shot baselines must be labelled as no-hints baseline, not a tutoring effect
+  assert.match(t, /no hints|without hints/i);
 });
