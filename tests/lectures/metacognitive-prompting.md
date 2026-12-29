@@ -28,5 +28,5 @@ Source: "Metacognitive Prompting for Responsible Generative AI Use: Learning Anx
 2. Study: 148 students, prompting vs control.
 3. Result 1: metacognitive engagement up (d=1.23).
 4. Result 2: anxiety down, self-efficacy up.
-5. Mechanism: anxiety mediates self-efficacy (r=-0.55).
-6. Takeaway: brief prompts, big psychological effect.
+5. Mechanism: an indirect pathway through anxiety was observed (ab=0.26).
+6. Takeaway: brief prompts reduced anxiety (d=-0.63) and increased self-efficacy (d=0.44).
