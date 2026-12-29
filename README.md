@@ -10,7 +10,7 @@ Merges:
 ## Install
 
 ```sh
-git clone https://github.com/<user>/video-production-studio.git
+git clone https://github.com/alien177122/video-production-studio.git
 cd video-production-studio
 npm ci
 npm run setup
