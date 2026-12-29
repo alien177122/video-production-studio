@@ -34,7 +34,13 @@ npm test                       # kit editing tests
 node tests/lecture.test.mjs    # lecture pipeline tests
 ```
 
-Lecture fixtures: `tests/lectures/` (AI & prompting research, Sept 2026, verified).
+Lecture fixtures: `tests/lectures/` (AI & prompting research, Sept 2026, verified;
+see `tests/lectures/VERIFICATION.md`).
+
+Lecture pipeline: `scripts/lecture-gen.mjs` produces a storyboard JSON
+(`examples/lectures/*.storyboard.json`). A simple 1920x1080 Remotion template
+lives in `examples/lectures/lecture-remotion/` and has been rendered locally to
+MP4 (the video itself is not committed).
 
 ## License
 
