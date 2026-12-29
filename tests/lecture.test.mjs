@@ -6,14 +6,15 @@ import { resolve } from 'node:path';
 
 const ROOT = resolve(process.cwd());
 const FIXTURE_DIR = resolve(ROOT, 'tests/lectures');
+const fixtureFiles = () => readdirSync(FIXTURE_DIR).filter(f => f.endsWith('.md') && !/^(VERIFICATION|README)\.md$/.test(f));
 
 test('lecture fixtures exist', () => {
-  const files = readdirSync(FIXTURE_DIR).filter(f => f.endsWith('.md'));
+  const files = fixtureFiles();
   assert.ok(files.length >= 5, `expected >=5 fixtures, got ${files.length}`);
 });
 
 test('each fixture has required sections', () => {
-  const files = readdirSync(FIXTURE_DIR).filter(f => f.endsWith('.md'));
+  const files = fixtureFiles();
   for (const f of files) {
     const t = readFileSync(resolve(FIXTURE_DIR, f), 'utf8');
     assert.match(t, /^#\s+.+/m, `${f}: missing title`);
@@ -25,7 +26,7 @@ test('each fixture has required sections', () => {
 });
 
 test('lecture generator produces valid storyboard for each fixture', () => {
-  const files = readdirSync(FIXTURE_DIR).filter(f => f.endsWith('.md'));
+  const files = fixtureFiles();
   for (const f of files) {
     const out = execFileSync('node', [resolve(ROOT, 'scripts/lecture-gen.mjs'), resolve(FIXTURE_DIR, f)], { encoding: 'utf8' });
     const sb = JSON.parse(out);
