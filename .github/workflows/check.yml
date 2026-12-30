@@ -18,3 +18,20 @@ jobs:
       - run: npm test
       - run: npm run check
       - run: npm run check:skills
+
+
+  cinetic-typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: .claude/skills/cinetic/kit/package-lock.json
+      - name: Install Cinetic kit deps
+        working-directory: .claude/skills/cinetic/kit
+        run: npm ci
+      - name: Typecheck Cinetic kit
+        working-directory: .claude/skills/cinetic/kit
+        run: npm run check

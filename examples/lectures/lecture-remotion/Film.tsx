@@ -43,21 +43,29 @@ const OFF = offsets();
 const ease = (FPS: number, f: number, from: number, to: number) =>
   interpolate(f, [from, to], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-const Shell: React.FC<{ children: React.ReactNode; accent?: string }> = ({ children, accent = '#2563EB' }) => (
-  <AbsoluteFill style={{ background: '#F4F5F7', padding: '96px 120px', boxSizing: 'border-box' }}>
-    <div style={{ position: 'absolute', left: 0, top: 0, width: 14, height: '100%', background: accent }} />
-    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', fontFamily: fonts.inter, color: '#111827' }}>
-      {children}
-    </div>
-  </AbsoluteFill>
-);
+const Shell: React.FC<{ children: React.ReactNode; accent?: string; at?: number; frames?: number }> = ({ children, accent = '#2563EB', at = 0, frames = 1 }) => {
+  const f = useCurrentFrame();
+  const progress = frames > 1 ? (f - at) / frames : 0;
+  const idle = 1 + 0.012 * Math.sin(progress * Math.PI * 2);
+  return (
+    <AbsoluteFill style={{ background: '#F4F5F7', padding: '96px 120px', boxSizing: 'border-box', overflow: 'hidden' }}>
+      <div style={{ position: 'absolute', left: 0, top: 0, width: 14, height: '100%', background: accent }} />
+      <div style={{ position: 'absolute', left: 120, right: 120, bottom: 48, height: 4, background: '#E5E7EB', borderRadius: 2, overflow: 'hidden' }}>
+        <div style={{ width: `${Math.max(0, Math.min(1, progress)) * 100}%`, height: '100%', background: accent, opacity: 0.7 }} />
+      </div>
+      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', fontFamily: fonts.inter, color: '#111827', transform: `scale(${idle})`, transformOrigin: 'center center' }}>
+        {children}
+      </div>
+    </AbsoluteFill>
+  );
+};
 
 const TitleSlide: React.FC<{ at: number }> = ({ at }) => {
   const f = useCurrentFrame() - at;
   const o = ease(FPS, f, 0, 24);
   const y = interpolate(o, [0, 1], [28, 0]);
   return (
-    <Shell>
+    <Shell at={at} frames={3 * FPS}>
       <div style={{ opacity: o, transform: `translateY(${y}px)` }}>
         <div style={{ fontSize: 30, fontWeight: 600, color: '#2563EB', letterSpacing: '0.02em', marginBottom: 28 }}>VISUAL LECTURE</div>
         <div style={{ fontSize: 76, fontWeight: 560, lineHeight: 1.12, letterSpacing: '-0.02em', maxWidth: 1580 }}>{sb.title.replace(/^Visual Lecture:\s*/i, '')}</div>
@@ -70,7 +78,7 @@ const TitleSlide: React.FC<{ at: number }> = ({ at }) => {
 const BulletsSlide: React.FC<{ at: number; items: string[]; heading: string }> = ({ at, items, heading }) => {
   const f = useCurrentFrame() - at;
   return (
-    <Shell>
+    <Shell at={at} frames={4 * FPS}>
       <div style={{ fontSize: 30, fontWeight: 600, color: '#2563EB', marginBottom: 30 }}>{heading}</div>
       {items.map((it, i) => {
         const o = ease(FPS, f, i * 8, i * 8 + 22);
@@ -91,7 +99,7 @@ const BeatSlide: React.FC<{ at: number; beat: Beat; index: number; total: number
   const o = ease(FPS, f, 0, 22);
   const y = interpolate(o, [0, 1], [30, 0]);
   return (
-    <Shell>
+    <Shell at={at} frames={3 * FPS}>
       <div style={{ opacity: o, transform: `translateY(${y}px)` }}>
         <div style={{ fontSize: 28, fontWeight: 600, color: '#2563EB', letterSpacing: '0.04em', marginBottom: 26 }}>
           {beat.label.toUpperCase()} <span style={{ color: '#9CA3AF', fontWeight: 500 }}>{index + 1} / {total}</span>
