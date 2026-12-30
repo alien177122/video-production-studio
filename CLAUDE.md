@@ -8,9 +8,10 @@ Works with Codex, Claude Code, OpenCode, and DeepSeek Harness.
 ## Runtime routing
 
 `AGENTS.md` and `CLAUDE.md` contain the same standing guide. Keep them synchronized.
-Codex uses `.agents/skills/`. Claude Code uses `.claude/skills/`. OpenCode uses
-`.opencode/skills/`. DeepSeek Harness reads `AGENTS.md` + `.agents/skills/`.
-Edit canonical skills in `.claude/skills/`, then run `npm run sync:skills`.
+Codex uses `.agents/skills/`. Claude Code uses `.claude/skills/`. OpenCode reads
+`.claude/skills` and `.agents/skills`. DeepSeek Harness reads `.dsh/skills` and
+`.agents/skills`, plus `AGENTS.md`. Edit canonical skills in `.claude/skills/`,
+then run `npm run sync:skills` to regenerate `.agents/skills/`.
 
 ## Entry skill
 

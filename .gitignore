@@ -42,3 +42,7 @@ Thumbs.db
 !examples/showcase/curiosity-reel-2.mp4
 !examples/showcase/curiosity-reel-1.mp4
 !examples/showcase/ais-live-ad.mp4
+
+# Cinetic skill assets must be tracked (overrides **/assets/ above)
+!**/skills/**/assets/
+!**/skills/**/assets/**

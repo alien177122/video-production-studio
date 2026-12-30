@@ -10,7 +10,7 @@ Merges:
 ## Install
 
 ```sh
-git clone https://github.com/<user>/video-production-studio.git
+git clone https://github.com/alien177122/video-production-studio.git
 cd video-production-studio
 npm ci
 npm run setup
@@ -34,7 +34,19 @@ npm test                       # kit editing tests
 node tests/lecture.test.mjs    # lecture pipeline tests
 ```
 
-Lecture fixtures: `tests/lectures/` (AI & prompting research, Sept 2026, verified).
+Lecture fixtures: `tests/lectures/` (AI & prompting research, Sept 2026, verified;
+see `tests/lectures/VERIFICATION.md`).
+## Skill discovery
+
+Canonical source: `.claude/skills/`. Codex mirror: `.agents/skills/` (regenerate
+with `npm run sync:skills`). OpenCode reads `.claude/skills` and `.agents/skills`;
+DeepSeek Harness reads `.dsh/skills` and `.agents/skills` plus `AGENTS.md`.
+No global install is required; open the repository folder in the agent.
+
+Lecture pipeline: `scripts/lecture-gen.mjs` produces a storyboard JSON
+(`examples/lectures/*.storyboard.json`). A simple 1920x1080 Remotion template
+lives in `examples/lectures/lecture-remotion/` and has been rendered locally to
+MP4 (the video itself is not committed).
 
 ## License
 
