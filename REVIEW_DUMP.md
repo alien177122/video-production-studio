@@ -239,3 +239,17 @@ node scripts/frames.mjs render --final --muted --out out/main.mp4
 - Consider Git LFS for showcase videos (34MB).
 - Merge `fix/review` -> `main` via PR.
 
+
+## 14. Post-review improvements (commits after the dump)
+
+- `d596a9f` Add number-presence assertion and align fixtures
+  - Test: every numeric token in "Key numbers" must appear in generated storyboard content.
+  - Fixture wording adjusted where needed (computing, student-centered).
+- `5b90814` Implement review priorities
+  - Lecture template: subtle idle scale breathing + progress bar (reduces dead holds).
+  - `scripts/gen-storyboards.mjs` + `npm run storyboards`.
+  - CI: separate `cinetic-typecheck` job (install kit deps + `npm run check`).
+  - README: skill discovery section.
+- `788f7de` (earlier) CI: drop macos-latest.
+
+Latest tip: `5b90814`. CI: success (ubuntu + windows).
