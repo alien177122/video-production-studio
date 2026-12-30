@@ -87,3 +87,16 @@ test('multilingual fixture contains verified figures', () => {
   }
   assert.match(t, /no hints|without hints/i);
 });
+
+test('key numbers appear in generated storyboard content', () => {
+  for (const f of fixtureFiles()) {
+    const sb = JSON.parse(runGenerator(resolve(FIXTURE_DIR, f)));
+    const content = [...sb.facts, ...sb.beats.map(b => b.text)].join(' ');
+    for (const n of sb.numbers) {
+      const digits = n.match(/\d[\d.,]*/g) || [];
+      for (const d of digits) {
+        assert.ok(content.includes(d), `${f}: key number "${d}" (from "${n}") missing from storyboard content`);
+      }
+    }
+  }
+});

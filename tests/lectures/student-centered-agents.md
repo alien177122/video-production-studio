@@ -5,14 +5,14 @@ Source: "Comparing teacher-centered and student-centered agents based on prompt 
 ## Verified facts
 
 - Compared teacher-centered and student-centered AI agents, both built via prompt engineering.
-- Both agent conditions improved students' post-test performance over pre-test: both may support understanding of physics concepts.
+- 2 prompt-engineered agents (teacher-centered and student-centered) were compared; both improved students' post-test performance over pre-test.
 - Compared with the teacher-centered agent, the student-centered agent was associated with:
   - higher learning performance
   - lower extraneous cognitive load
   - stronger germane cognitive engagement
   - greater flow experience
   - higher empathy perception
-- Differential effects between the two prompt-engineered agent conditions were observed.
+- Differential effects across 5 outcomes were observed between the two prompt-engineered agent conditions.
 
 ## Key numbers
 

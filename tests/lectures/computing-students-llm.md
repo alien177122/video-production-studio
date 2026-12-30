@@ -6,10 +6,10 @@ Source: "An Empirical Study on how Computing Students Interact with Large Langua
 
 - Survey of 225 undergraduate and graduate computing students.
 - Grounded in Self-Regulated Learning (SRL) theory.
-- Students used LLMs across nine functional categories.
+- Students used LLMs across 9 functional categories.
 - Most frequent uses: explain concepts, learn new material, find information, debug, generate ideas.
 - Students adopted strategies such as supplying detailed context and iterative prompting.
-- Most common difficulties: incorrect information, generic responses, difficulty trusting model reasoning.
+- The 3 most common difficulties: incorrect information, generic responses, difficulty trusting model reasoning.
 - Authors propose "Probe Monitor Shape" heuristic mapping LLM interaction strategies onto SRL phases.
 
 ## Key numbers
